@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { TaskCard } from '@/components/TaskCard';
-import { Plus, Sparkles, Filter } from 'lucide-react';
+import { Plus, Filter } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 interface Event {
   id: number;
@@ -37,37 +38,30 @@ export function TasksPage({ events, onToggleTask, onAddEvent }: TasksPageProps) 
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="text-2xl font-semibold text-foreground">
             Tasks
           </h1>
-          <p className="text-slate-600 dark:text-slate-400">
+          <p className="text-muted-foreground">
             {tasks.filter(t => !t.completed).length} pending tasks
           </p>
         </div>
-        <button 
-          onClick={onAddEvent}
-          className="p-3 rounded-xl bg-blue-500 text-white hover:bg-blue-600 smooth-transition"
-        >
-          <Plus className="w-5 h-5" />
-        </button>
+        <Button size="icon" onClick={onAddEvent} aria-label="Add task">
+          <Plus />
+        </Button>
       </div>
 
-      {/* Auto Plan Button */}
-      <button className="w-full wellness-gradient text-white font-semibold py-3 px-4 rounded-xl smooth-transition hover:scale-[1.02] flex items-center justify-center space-x-2">
-        <Sparkles className="w-4 h-4" />
-        <span>Plan My Tasks</span>
-      </button>
-
       {/* Filter Tabs */}
-      <div className="flex space-x-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+      <div className="flex gap-1 p-1 bg-muted rounded-md" role="tablist" aria-label="Filter tasks">
         {['all', 'pending', 'completed'].map((tab) => (
           <button
             key={tab}
+            role="tab"
+            aria-selected={filter === tab}
             onClick={() => setFilter(tab)}
-            className={`flex-1 py-2 px-3 rounded-lg text-sm font-medium smooth-transition ${
+            className={`flex-1 py-2 px-3 rounded-md text-sm font-medium smooth-transition ${
               filter === tab
-                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-card text-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             {tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -93,11 +87,11 @@ export function TasksPage({ events, onToggleTask, onAddEvent }: TasksPageProps) 
 
       {filteredTasks.length === 0 && (
         <div className="text-center py-12">
-          <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4">
-            <Filter className="w-8 h-8 text-slate-400" />
+          <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
+            <Filter className="w-5 h-5 text-muted-foreground" />
           </div>
-          <p className="text-slate-500 dark:text-slate-400">
-            No {filter} tasks found
+          <p className="text-muted-foreground">
+            {filter === 'all' ? 'No tasks yet' : `No ${filter} tasks`}
           </p>
         </div>
       )}

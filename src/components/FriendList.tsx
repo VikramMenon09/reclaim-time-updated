@@ -1,24 +1,44 @@
 import React from 'react';
 import { UserProfile } from '../types/social';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 
 interface Props {
   friends: UserProfile[];
+  activeId?: string | null;
   onSelect: (chatId: string) => void;
 }
 
-export const FriendList: React.FC<Props> = ({ friends, onSelect }) => (
-  <div className="flex-1 overflow-y-auto p-4">
-    <h3 className="font-sora text-lg mb-2">Friends</h3>
+const initials = (name: string) => name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+export const FriendList: React.FC<Props> = ({ friends, activeId, onSelect }) => (
+  <ul className="flex-1 overflow-y-auto p-2">
     {friends.map(friend => (
-      <div
-        key={friend.userId}
-        className="flex items-center gap-3 p-2 rounded-lg hover:bg-accent/10 cursor-pointer"
-        onClick={() => onSelect(friend.userId)}
-      >
-        <span className={`w-3 h-3 rounded-full ${friend.status === 'online' ? 'bg-green-400' : 'bg-gray-400'}`}></span>
-        <img src={friend.profilePicUrl || '/default-avatar.png'} className="w-8 h-8 rounded-full" />
-        <span className="font-quicksand">{friend.displayName}</span>
-      </div>
+      <li key={friend.userId}>
+        <button
+          type="button"
+          className={cn(
+            'w-full flex items-center gap-3 p-2 rounded-md text-left transition-colors duration-200 ease-out',
+            activeId === friend.userId ? 'bg-accent' : 'hover:bg-accent'
+          )}
+          onClick={() => onSelect(friend.userId)}
+        >
+          <span className="relative shrink-0">
+            <Avatar className="w-8 h-8">
+              <AvatarImage src={friend.profilePicUrl} />
+              <AvatarFallback className="text-xs bg-primary/10 text-primary">{initials(friend.displayName)}</AvatarFallback>
+            </Avatar>
+            <span
+              aria-hidden="true"
+              className={cn(
+                'absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-card',
+                friend.status === 'online' ? 'bg-green-600' : 'bg-muted-foreground'
+              )}
+            />
+          </span>
+          <span className="text-sm text-foreground truncate">{friend.displayName}</span>
+        </button>
+      </li>
     ))}
-  </div>
-); 
+  </ul>
+);

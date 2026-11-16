@@ -19,76 +19,62 @@ export default {
 			}
 		},
 		fontFamily: {
-			sans: ["Sora", "Quicksand", "ui-sans-serif", "system-ui"],
-			sora: ["Sora", "sans-serif"],
-			quicksand: ["Quicksand", "sans-serif"],
+			sans: ["Sora", "ui-sans-serif", "system-ui", "sans-serif"],
 		},
 		extend: {
 			colors: {
-				border: '#E0E0E0',
-				input: '#E0E0E0',
-				ring: '#5D83E3',
-				background: '#D3E6FD',
-				foreground: '#121212',
+				border: 'hsl(var(--border))',
+				input: 'hsl(var(--input))',
+				ring: 'hsl(var(--ring))',
+				background: 'hsl(var(--background))',
+				foreground: 'hsl(var(--foreground))',
 				primary: {
-					DEFAULT: '#4C6EDC',
-					foreground: '#fff',
+					DEFAULT: 'hsl(var(--primary))',
+					foreground: 'hsl(var(--primary-foreground))',
 				},
 				secondary: {
-					DEFAULT: '#5D83E3',
-					foreground: '#fff',
+					DEFAULT: 'hsl(var(--secondary))',
+					foreground: 'hsl(var(--secondary-foreground))',
 				},
 				highlight: {
-					DEFAULT: '#8BBEF3',
-					foreground: '#121212',
+					DEFAULT: 'hsl(var(--highlight))',
+					foreground: 'hsl(var(--highlight-foreground))',
 				},
-				card: '#D3E6FD',
-				tab: {
-					active: '#4C6EDC',
-					inactive: '#D3E6FD',
-				},
-				dark: {
-					DEFAULT: '#121212',
-					alt: '#1A1A1A',
-					foreground: '#fff',
-					border: '#E0E0E0',
-				},
-				white: '#fff',
-				muted: '#8BBEF3',
-				accent: '#5D83E3',
 				destructive: {
-					DEFAULT: '#ef4444',
-					foreground: '#fff',
+					DEFAULT: 'hsl(var(--destructive))',
+					foreground: 'hsl(var(--destructive-foreground))',
 				},
-				blue: {
-					50: '#eaf6ff',
-					100: '#d0eaff',
-					200: '#a6d8ff',
-					300: '#7cc6ff',
-					400: '#4db5ff',
-					500: '#2196f3',
-					600: '#1e88e5',
-					700: '#1976d2',
-					800: '#1565c0',
-					900: '#0d47a1',
+				muted: {
+					DEFAULT: 'hsl(var(--muted))',
+					foreground: 'hsl(var(--muted-foreground))',
 				},
-				lavender: {
-					50: '#f5f3ff',
-					100: '#ede9fe',
-					200: '#ddd6fe',
-					300: '#c4b5fd',
-					400: '#a78bfa',
-					500: '#8b5cf6',
-					600: '#7c3aed',
-					700: '#6d28d9',
-					800: '#5b21b6',
-					900: '#4c1d95',
+				accent: {
+					DEFAULT: 'hsl(var(--accent))',
+					foreground: 'hsl(var(--accent-foreground))',
+				},
+				popover: {
+					DEFAULT: 'hsl(var(--popover))',
+					foreground: 'hsl(var(--popover-foreground))',
+				},
+				card: {
+					DEFAULT: 'hsl(var(--card))',
+					foreground: 'hsl(var(--card-foreground))',
 				},
 			},
+			// 6px controls, 12px cards, full for pills and avatars
 			borderRadius: {
-				lg: '1.5rem',
-				md: '1rem',
-				sm: '0.5rem'
+				lg: 'var(--radius)',
+				md: 'calc(var(--radius) - 6px)',
+				sm: 'calc(var(--radius) - 8px)',
+			},
+			// Two elevation levels: sm at rest, md for overlays. Larger sizes alias md.
+			boxShadow: {
+				sm: '0 1px 2px 0 rgb(30 41 90 / 0.08)',
+				DEFAULT: '0 1px 2px 0 rgb(30 41 90 / 0.08)',
+				md: '0 4px 12px -2px rgb(30 41 90 / 0.14)',
+				lg: '0 4px 12px -2px rgb(30 41 90 / 0.14)',
+				xl: '0 4px 12px -2px rgb(30 41 90 / 0.14)',
+				'2xl': '0 4px 12px -2px rgb(30 41 90 / 0.14)',
 			},
 			keyframes: {
 				'accordion-down': {
@@ -111,9 +97,6 @@ export default {
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out'
-			},
-			transitionProperty: {
-				'smooth': 'all 0.2s ease-in-out'
 			}
 		}
 	},

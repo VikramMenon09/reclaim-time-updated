@@ -1,68 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sora:wght@400;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Design tokens (shared with the Reclaim build)
+  - Colors are HSL triplets consumed as hsl(var(--token)) in tailwind.config.ts
+  - Brand: primary #4C6EDC, highlight #8BBEF3, page tint #EAF6FF
+  - Radius: 6px controls (rounded-md), 12px cards (rounded-lg / rounded-xl), full for pills and avatars
+  - Elevation: shadow-sm at rest, shadow-md for popovers and dialogs (larger shadows map to md)
+  - Motion: 150-200ms ease-out on color, border and shadow only
+  - Type: Sora. Page title 24/32 semibold, section title 18/28 semibold, body 14-16, caption 12
+*/
 @layer base {
   :root {
-    --background: 211 230 253; /* #D3E6FD */
-    --foreground: 18 18 18;    /* #121212 */
-    --primary: 76 110 220;     /* #4C6EDC */
-    --primary-foreground: 255 255 255; /* #fff */
-    --secondary: 93 131 227;   /* #5D83E3 */
-    --secondary-foreground: 255 255 255;
-    --highlight: 139 190 243;  /* #8BBEF3 */
-    --highlight-foreground: 18 18 18;
-    --tab-active: 76 110 220;  /* #4C6EDC */
-    --tab-inactive: 211 230 253; /* #D3E6FD */
-    --card: 211 230 253;       /* #D3E6FD */
-    --dark: 18 18 18;          /* #121212 */
-    --dark-alt: 26 26 26;      /* #1A1A1A */
-    --white: 255 255 255;
-    --border: 224 224 224;     /* #E0E0E0 */
-    --muted: 139 190 243;      /* #8BBEF3 */
-    --accent: 93 131 227;      /* #5D83E3 */
-    --popover: 255 255 255;
-    --popover-foreground: 15 23 42;
-    --destructive: 239 68 68;
-    --destructive-foreground: 248 250 252;
-    --input: 226 232 240;
-    --ring: 99 102 241;
-    --radius: 1rem;
-    
-    /* Custom Fora colors */
-    --fora-blue: 59 130 246;
-    --fora-purple: 139 92 246;
-    --fora-green: 34 197 94;
-    --fora-orange: 251 146 60;
-    --wellness-gradient: linear-gradient(135deg, rgb(59 130 246) 0%, rgb(139 92 246) 100%);
+    --background: 205 100% 96%;
+    --foreground: 224 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 30% 12%;
+    --primary: 227 68% 57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 211 93% 91%;
+    --secondary-foreground: 224 30% 16%;
+    --muted: 210 50% 93%;
+    --muted-foreground: 222 14% 36%;
+    --accent: 211 93% 91%;
+    --accent-foreground: 224 30% 12%;
+    --highlight: 208 83% 74%;
+    --highlight-foreground: 224 30% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 36% 85%;
+    --input: 214 36% 85%;
+    --ring: 227 68% 57%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 18 18 18;    /* #121212 */
-    --foreground: 255 255 255; /* #fff */
-    --primary: 76 110 220;     /* #4C6EDC */
-    --primary-foreground: 255 255 255;
-    --secondary: 93 131 227;   /* #5D83E3 */
-    --secondary-foreground: 255 255 255;
-    --highlight: 139 190 243;  /* #8BBEF3 */
-    --highlight-foreground: 255 255 255;
-    --tab-active: 76 110 220;
-    --tab-inactive: 26 26 26;  /* #1A1A1A */
-    --card: 26 26 26;          /* #1A1A1A */
-    --dark: 18 18 18;
-    --dark-alt: 26 26 26;
-    --white: 255 255 255;
-    --border: 224 224 224;
-    --muted: 139 190 243;
-    --accent: 93 131 227;
-    --popover: 15 23 42;
-    --popover-foreground: 248 250 252;
-    --destructive: 239 68 68;
-    --destructive-foreground: 248 250 252;
-    --input: 30 41 59;
-    --ring: 99 102 241;
+    --background: 225 25% 8%;
+    --foreground: 210 40% 98%;
+    --card: 225 22% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 225 22% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 224 84% 68%;
+    --primary-foreground: 225 25% 8%;
+    --secondary: 225 22% 18%;
+    --secondary-foreground: 210 40% 92%;
+    --muted: 225 22% 18%;
+    --muted-foreground: 220 16% 70%;
+    --accent: 225 22% 20%;
+    --accent-foreground: 210 40% 98%;
+    --highlight: 208 83% 74%;
+    --highlight-foreground: 225 25% 8%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 20% 22%;
+    --input: 225 20% 22%;
+    --ring: 224 84% 68%;
   }
 }
 
@@ -70,41 +66,36 @@
   * {
     @apply border-border;
   }
-  
+
   body {
-    @apply bg-background text-foreground font-['Inter'];
-    font-feature-settings: 'cv11', 'ss01';
-    font-variation-settings: 'opsz' 32;
-    font-family: 'Sora', 'Quicksand', ui-sans-serif, system-ui, sans-serif;
-    background: #eaf6ff;
-    color: #22223b;
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.5;
     min-height: 100vh;
   }
 
-  html {
-    background: #eaf6ff;
-  }
-
-  main {
-    background: #eaf6ff;
+  h1, h2, h3, h4 {
+    @apply font-semibold tracking-tight;
   }
 }
 
 @layer utilities {
-  .wellness-gradient {
-    background: var(--wellness-gradient);
-  }
-  
-  .glass-effect {
-    @apply backdrop-blur-md bg-white/80 dark:bg-slate-900/80;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  
   .smooth-transition {
-    @apply transition-all duration-300 ease-out;
+    @apply transition-colors duration-200 ease-out;
   }
-  
+
+  /* Interactive surface: border and shadow change only, no movement */
   .card-hover {
-    @apply hover:scale-[1.02] hover:shadow-lg smooth-transition;
+    @apply transition-[border-color,box-shadow] duration-200 ease-out hover:border-primary/40 hover:shadow-md;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

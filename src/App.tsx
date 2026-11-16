@@ -165,7 +165,7 @@ function App() {
           />
         );
       case 'calendar':
-        return <CalendarPage events={events} onAddEvent={() => setAddEventModalOpen(true)} showCollaborativeSection />;
+        return <CalendarPage events={events} onAddEvent={handleAddEvent} showCollaborativeSection />;
       case 'friends':
         return <FriendsPage events={events} />;
       case 'settings':

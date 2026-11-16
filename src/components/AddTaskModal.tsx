@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar as CalendarIcon, Clock, Zap, Flag } from 'lucide-react';
+import { Calendar as CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 
@@ -82,16 +82,16 @@ export function AddEventModal({ open, onOpenChange, onAddEvent }: AddEventModalP
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add New Event</DialogTitle>
+          <DialogTitle>Add event</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="type">Event Type</Label>
+            <Label htmlFor="type">Event type</Label>
             <select
               id="type"
               value={formData.type}
               onChange={e => setFormData(prev => ({ ...prev, type: e.target.value as any }))}
-              className="w-full h-10 px-3 py-2 text-sm rounded-md border border-input bg-background"
+              className="w-full h-10 px-3 py-2 text-sm rounded-md border border-input bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="task">Task</option>
               <option value="school">School</option>
@@ -109,7 +109,7 @@ export function AddEventModal({ open, onOpenChange, onAddEvent }: AddEventModalP
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Description (Optional)</Label>
+            <Label htmlFor="description">Description (optional)</Label>
             <Textarea
               id="description"
               value={formData.description}
@@ -182,7 +182,7 @@ export function AddEventModal({ open, onOpenChange, onAddEvent }: AddEventModalP
                     id="priority"
                     value={formData.priority}
                     onChange={e => setFormData(prev => ({ ...prev, priority: parseInt(e.target.value) as 1 | 2 | 3 | 4 | 5 }))}
-                    className="w-full h-10 px-3 py-2 text-sm rounded-md border border-input bg-background"
+                    className="w-full h-10 px-3 py-2 text-sm rounded-md border border-input bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <option value={1}>1 - Low</option>
                     <option value={2}>2 - Minor</option>
@@ -193,20 +193,19 @@ export function AddEventModal({ open, onOpenChange, onAddEvent }: AddEventModalP
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Energy Level Required</Label>
-                <div className="flex space-x-2">
+                <Label>Energy required</Label>
+                <div className="flex gap-2" role="group" aria-label="Energy level">
                   {(['low', 'medium', 'high'] as const).map((level) => (
                     <button
                       key={level}
                       type="button"
+                      aria-pressed={formData.energyLevel === level}
                       onClick={() => setFormData(prev => ({ ...prev, energyLevel: level }))}
                       className={cn(
-                        "flex-1 p-2 rounded-lg text-sm font-medium smooth-transition",
+                        "flex-1 p-2 rounded-md text-sm font-medium smooth-transition",
                         formData.energyLevel === level
-                          ? level === 'low' ? 'bg-blue-500 text-white' 
-                            : level === 'medium' ? 'bg-yellow-500 text-white'
-                            : 'bg-red-500 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-muted text-muted-foreground hover:text-foreground'
                       )}
                     >
                       {level.charAt(0).toUpperCase() + level.slice(1)}
@@ -256,7 +255,7 @@ export function AddEventModal({ open, onOpenChange, onAddEvent }: AddEventModalP
               Cancel
             </Button>
             <Button type="submit" className="flex-1">
-              Add Event
+              Add event
             </Button>
           </div>
         </form>

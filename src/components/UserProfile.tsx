@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
-import { Camera, User, Mail, School, Clock, Moon, Sun, LogOut } from 'lucide-react';
+import { User, Mail, School, Moon, Sun, LogOut } from 'lucide-react';
 
 interface User {
   id: string;
@@ -55,37 +55,32 @@ export function UserProfile({ user, onUpdateUser, onLogout, darkMode, onToggleDa
   return (
     <div className="space-y-6">
       {/* Profile Header */}
-      <Card className="p-6 bg-gradient-to-br from-blue-50 to-purple-100 rounded-3xl shadow-md">
+      <Card className="p-6">
         <div className="flex items-center space-x-4">
           <div className="relative">
             <Avatar className="w-20 h-20">
               {user.avatar ? <AvatarImage src={user.avatar} /> : null}
               {user.name ? (
-                <AvatarFallback className="text-lg font-semibold font-sora bg-blue-200 text-blue-700">
+                <AvatarFallback className="text-lg font-semibold bg-primary/10 text-primary">
                   {getInitials(user.name)}
                 </AvatarFallback>
               ) : (
-                <AvatarFallback className="text-lg font-semibold font-sora bg-blue-100 text-blue-400">
+                <AvatarFallback className="text-lg font-semibold bg-primary/10 text-primary">
                   <User className="w-8 h-8" />
                 </AvatarFallback>
               )}
             </Avatar>
-            {isEditing && (
-              <button className="absolute -bottom-1 -right-1 p-2 bg-blue-400 text-white rounded-full hover:bg-blue-500 smooth-transition">
-                <Camera className="w-4 h-4" />
-              </button>
-            )}
           </div>
           
           <div className="flex-1">
             {user.name && (
-              <h2 className="text-2xl font-bold font-sora text-blue-900 mb-1">{user.name}</h2>
+              <h2 className="text-xl font-semibold text-foreground mb-1">{user.name}</h2>
             )}
             {user.email && (
-              <p className="text-blue-700 font-quicksand">{user.email}</p>
+              <p className="text-muted-foreground">{user.email}</p>
             )}
             {user.school && (
-              <p className="text-sm text-purple-600 font-quicksand flex items-center mt-1">
+              <p className="text-sm text-muted-foreground flex items-center mt-1">
                 <School className="w-4 h-4 mr-1" />
                 {user.school}
               </p>
@@ -95,9 +90,9 @@ export function UserProfile({ user, onUpdateUser, onLogout, darkMode, onToggleDa
       </Card>
 
       {/* Profile Information */}
-      <Card className="p-6 bg-gradient-to-br from-blue-50 to-purple-100 rounded-3xl shadow-md">
+      <Card className="p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-bold font-sora text-blue-900">Profile Information</h3>
+          <h3 className="text-lg font-semibold text-foreground">Profile information</h3>
           {!isEditing ? (
             <Button onClick={() => setIsEditing(true)} variant="outline">
               Edit Profile
@@ -117,7 +112,7 @@ export function UserProfile({ user, onUpdateUser, onLogout, darkMode, onToggleDa
         <div className="space-y-4">
           {user.name && (
             <div className="space-y-2">
-              <Label htmlFor="name" className="font-quicksand text-blue-700">Full Name</Label>
+              <Label htmlFor="name">Full name</Label>
               {isEditing ? (
                 <Input
                   id="name"
@@ -125,8 +120,8 @@ export function UserProfile({ user, onUpdateUser, onLogout, darkMode, onToggleDa
                   onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                 />
               ) : (
-                <div className="flex items-center space-x-2 p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                  <User className="w-4 h-4 text-slate-500" />
+                <div className="flex items-center space-x-2 p-3 bg-muted rounded-md">
+                  <User className="w-4 h-4 text-muted-foreground" />
                   <span>{user.name}</span>
                 </div>
               )}
@@ -135,7 +130,7 @@ export function UserProfile({ user, onUpdateUser, onLogout, darkMode, onToggleDa
 
           {user.email && (
             <div className="space-y-2">
-              <Label htmlFor="email" className="font-quicksand text-blue-700">Email</Label>
+              <Label htmlFor="email">Email</Label>
               {isEditing ? (
                 <Input
                   id="email"
@@ -144,17 +139,16 @@ export function UserProfile({ user, onUpdateUser, onLogout, darkMode, onToggleDa
                   onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                 />
               ) : (
-                <div className="flex items-center space-x-2 p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                  <Mail className="w-4 h-4 text-slate-500" />
+                <div className="flex items-center space-x-2 p-3 bg-muted rounded-md">
+                  <Mail className="w-4 h-4 text-muted-foreground" />
                   <span>{user.email}</span>
                 </div>
               )}
             </div>
           )}
 
-          {user.school && (
-            <div className="space-y-2">
-              <Label htmlFor="school" className="font-quicksand text-purple-600">School (Optional)</Label>
+          <div className="space-y-2">
+              <Label htmlFor="school">School (optional)</Label>
               {isEditing ? (
                 <Input
                   id="school"
@@ -163,19 +157,18 @@ export function UserProfile({ user, onUpdateUser, onLogout, darkMode, onToggleDa
                   placeholder="Enter your school name"
                 />
               ) : (
-                <div className="flex items-center space-x-2 p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                  <School className="w-4 h-4 text-slate-500" />
+                <div className="flex items-center space-x-2 p-3 bg-muted rounded-md">
+                  <School className="w-4 h-4 text-muted-foreground" />
                   <span>{user.school || 'Not specified'}</span>
                 </div>
               )}
             </div>
-          )}
         </div>
       </Card>
 
       {/* App Settings */}
       <Card className="p-6">
-        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">
+        <h3 className="text-lg font-semibold text-foreground mb-4">
           App Settings
         </h3>
         
@@ -184,30 +177,26 @@ export function UserProfile({ user, onUpdateUser, onLogout, darkMode, onToggleDa
             <div className="flex items-center space-x-2">
               {darkMode ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
               <div>
-                <p className="font-medium">Dark Mode</p>
-                <p className="text-sm text-slate-500">Toggle dark/light theme</p>
+                <p className="font-medium">Dark mode</p>
+                <p className="text-sm text-muted-foreground">Switch between light and dark theme</p>
               </div>
             </div>
             <button
+              type="button"
+              role="switch"
+              aria-checked={darkMode}
+              aria-label="Dark mode"
               onClick={onToggleDarkMode}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                darkMode ? 'bg-blue-600' : 'bg-slate-200'
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                darkMode ? 'bg-primary' : 'bg-input'
               }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform duration-200 ease-out ${
                   darkMode ? 'translate-x-6' : 'translate-x-1'
                 }`}
               />
             </button>
-          </div>
-
-          <div className="flex items-center space-x-2 p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
-            <Clock className="w-4 h-4 text-slate-500" />
-            <div>
-              <p className="font-medium">Energy Profile</p>
-              <p className="text-sm text-slate-500">Coming soon - Set your peak productivity hours</p>
-            </div>
           </div>
         </div>
       </Card>

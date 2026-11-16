@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Search, Filter, UserPlus, Users, BookOpen, MapPin, Star, Clock, TrendingUp } from 'lucide-react';
+import { Search, UserPlus, Users, BookOpen, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { UserProfile } from '@/types/social';
 import { FriendCard } from './FriendCard';
 
@@ -22,7 +23,7 @@ const suggestedUsers: UserProfile[] = [
     profilePicUrl: '/default-avatar.png',
     friendList: [],
     status: 'online',
-    bio: 'Computer Science major, loves coding and coffee ☕',
+    bio: 'Computer Science major, loves coding and coffee',
   },
   {
     userId: '2',
@@ -31,7 +32,7 @@ const suggestedUsers: UserProfile[] = [
     profilePicUrl: '/default-avatar.png',
     friendList: [],
     status: 'studying',
-    bio: 'Math tutor and chess enthusiast ♟️',
+    bio: 'Math tutor and chess enthusiast',
   },
   {
     userId: '3',
@@ -40,7 +41,7 @@ const suggestedUsers: UserProfile[] = [
     profilePicUrl: '/default-avatar.png',
     friendList: [],
     status: 'free',
-    bio: 'Study group organizer and book lover 📚',
+    bio: 'Study group organizer and book lover',
   },
   {
     userId: '4',
@@ -49,7 +50,7 @@ const suggestedUsers: UserProfile[] = [
     profilePicUrl: '/default-avatar.png',
     friendList: [],
     status: 'online',
-    bio: 'Photography enthusiast and travel lover 📸',
+    bio: 'Photography enthusiast and travel lover',
   },
   {
     userId: '5',
@@ -58,7 +59,7 @@ const suggestedUsers: UserProfile[] = [
     profilePicUrl: '/default-avatar.png',
     friendList: [],
     status: 'busy',
-    bio: 'Art and design major 🎨',
+    bio: 'Art and design major',
   },
 ];
 
@@ -135,28 +136,28 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="text-center">
-        <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-          Discover Friends
+      <div>
+        <h2 className="text-lg font-semibold text-foreground">
+          Discover friends
         </h2>
-        <p className="text-slate-600 dark:text-slate-400 mt-1">
+        <p className="text-muted-foreground mt-1">
           Find people with similar interests and classes
         </p>
       </div>
 
       {/* Search */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
+        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
         <Input
           placeholder="Search by name or interests..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="pl-10 bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-600"
+          className="pl-10"
         />
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex space-x-1 bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+      <div className="flex space-x-1 bg-muted rounded-md p-1">
         {filters.map((filter) => {
           const Icon = filter.icon;
           return (
@@ -164,10 +165,10 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
               key={filter.id}
               onClick={() => setActiveFilter(filter.id as any)}
               className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-all flex items-center justify-center gap-2 ${
-                activeFilter === filter.id
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
-              }`}
+ activeFilter === filter.id
+ ? 'bg-card text-foreground shadow-sm'
+ : 'text-muted-foreground hover:text-foreground'
+ }`}
             >
               <Icon className="w-4 h-4" />
               {filter.label}
@@ -177,25 +178,25 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
       </div>
 
       {/* Discovery Stats */}
-      <Card className="p-4 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20 border-0">
+      <Card className="p-4">
         <div className="grid grid-cols-3 gap-4 text-center">
           <div>
-            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+            <div className="text-xl font-semibold text-primary">
               {suggestedUsers.length}
             </div>
-            <div className="text-sm text-slate-600 dark:text-slate-400">People to discover</div>
+            <div className="text-sm text-muted-foreground">People to discover</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+            <div className="text-xl font-semibold text-primary">
               {suggestedUsers.filter(u => getMutualFriends(u.userId).length > 0).length}
             </div>
-            <div className="text-sm text-slate-600 dark:text-slate-400">Mutual connections</div>
+            <div className="text-sm text-muted-foreground">Mutual connections</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-green-600 dark:text-green-400">
+            <div className="text-xl font-semibold text-primary">
               {suggestedUsers.filter(u => getCommonClasses(u.userId).length > 0).length}
             </div>
-            <div className="text-sm text-slate-600 dark:text-slate-400">Same classes</div>
+            <div className="text-sm text-muted-foreground">Same classes</div>
           </div>
         </div>
       </Card>
@@ -208,19 +209,19 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
           const commonClasses = getCommonClasses(user.userId);
 
           return (
-            <Card key={user.userId} className="p-4 hover:shadow-md transition-shadow">
-              <div className="flex items-start justify-between">
+            <Card key={user.userId} className="p-4 card-hover">
+              <div className="flex flex-col gap-3">
                 <div className="flex items-start gap-3 flex-1">
                   <Avatar className="w-12 h-12">
                     <AvatarImage src={user.profilePicUrl} />
-                    <AvatarFallback className="bg-blue-100 text-blue-700 font-semibold">
+                    <AvatarFallback className="bg-primary/10 text-primary font-semibold">
                       {getInitials(user.displayName)}
                     </AvatarFallback>
                   </Avatar>
                   
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                      <h3 className="font-semibold text-foreground">
                         {user.displayName}
                       </h3>
                       <Badge variant="secondary" className="text-xs">
@@ -228,28 +229,28 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
                       </Badge>
                     </div>
                     
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">
+                    <p className="text-sm text-muted-foreground mb-2">
                       {user.bio}
                     </p>
 
                     {/* Connection Indicators */}
                     <div className="flex flex-wrap gap-2">
                       {mutualFriends.length > 0 && (
-                        <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400">
+                        <Badge variant="outline" className="text-xs bg-primary/10 text-primary dark:bg-blue-950/30 dark:text-primary">
                           <Users className="w-3 h-3 mr-1" />
                           {mutualFriends.length} mutual friend{mutualFriends.length !== 1 ? 's' : ''}
                         </Badge>
                       )}
                       
                       {commonClasses.length > 0 && (
-                        <Badge variant="outline" className="text-xs bg-green-50 text-green-700 dark:bg-green-950/30 dark:text-green-400">
+                        <Badge variant="outline" className="text-xs bg-muted text-foreground">
                           <BookOpen className="w-3 h-3 mr-1" />
                           {commonClasses.length} class{commonClasses.length !== 1 ? 'es' : ''} together
                         </Badge>
                       )}
                       
                       {commonInterests.length > 0 && (
-                        <Badge variant="outline" className="text-xs bg-purple-50 text-purple-700 dark:bg-purple-950/30 dark:text-purple-400">
+                        <Badge variant="outline" className="text-xs bg-primary/10 text-primary">
                           <Star className="w-3 h-3 mr-1" />
                           {commonInterests.length} common interest{commonInterests.length !== 1 ? 's' : ''}
                         </Badge>
@@ -258,21 +259,20 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2">
+                <div className="flex gap-2">
                   <Button 
                     size="sm" 
-                    className="bg-blue-500 hover:bg-blue-600 text-white"
                     onClick={() => onSendRequest(user.userId)}
                   >
-                    <UserPlus className="w-4 h-4 mr-2" />
-                    Add Friend
+                    <UserPlus />
+                    Add friend
                   </Button>
                   <Button 
                     size="sm" 
                     variant="outline"
                     onClick={() => setSelectedUser(user)}
                   >
-                    View Profile
+                    View profile
                   </Button>
                 </div>
               </div>
@@ -283,12 +283,12 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
 
       {/* Empty State */}
       {filteredUsers.length === 0 && (
-        <Card className="p-8 text-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-950/20 dark:to-blue-950/20 border-0">
-          <Search className="w-16 h-16 text-slate-400 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">
+        <Card className="p-8 text-center">
+          <Search className="w-8 h-8 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-foreground mb-2">
             No matches found
           </h3>
-          <p className="text-slate-600 dark:text-slate-400 mb-4">
+          <p className="text-muted-foreground mb-4">
             Try adjusting your search or filters to find more people
           </p>
           <Button 
@@ -298,39 +298,33 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
               setActiveFilter('all');
             }}
           >
-            Clear Filters
+            Clear filters
           </Button>
         </Card>
       )}
 
-      {/* Detailed Profile Modal */}
-      {selectedUser && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <Card className="w-full max-w-md p-6 bg-white dark:bg-slate-800 max-h-[80vh] overflow-y-auto">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Profile Details
-              </h3>
-              <Button variant="ghost" size="sm" onClick={() => setSelectedUser(null)}>
-                ✕
-              </Button>
-            </div>
-            
+      {/* Profile details dialog */}
+      <Dialog open={!!selectedUser} onOpenChange={(open) => { if (!open) setSelectedUser(null); }}>
+        <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Profile details</DialogTitle>
+          </DialogHeader>
+          {selectedUser && (
             <div className="space-y-4">
               <div className="text-center">
                 <Avatar className="w-20 h-20 mx-auto mb-3">
                   <AvatarImage src={selectedUser.profilePicUrl} />
-                  <AvatarFallback className="text-2xl bg-blue-100 text-blue-700 font-semibold">
+                  <AvatarFallback className="text-2xl bg-primary/10 text-primary font-semibold">
                     {getInitials(selectedUser.displayName)}
                   </AvatarFallback>
                 </Avatar>
-                <h4 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+                <h4 className="text-xl font-semibold text-foreground">
                   {selectedUser.displayName}
                 </h4>
-                <p className="text-slate-600 dark:text-slate-400">
+                <p className="text-muted-foreground">
                   @{selectedUser.username}
                 </p>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
+                <p className="text-sm text-muted-foreground mt-2">
                   {selectedUser.bio}
                 </p>
               </div>
@@ -338,7 +332,7 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
               {/* Mutual Friends */}
               {getMutualFriends(selectedUser.userId).length > 0 && (
                 <div>
-                  <h5 className="font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+                  <h5 className="font-medium text-foreground mb-2 flex items-center gap-2">
                     <Users className="w-4 h-4" />
                     Mutual Friends
                   </h5>
@@ -355,13 +349,13 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
               {/* Common Classes */}
               {getCommonClasses(selectedUser.userId).length > 0 && (
                 <div>
-                  <h5 className="font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+                  <h5 className="font-medium text-foreground mb-2 flex items-center gap-2">
                     <BookOpen className="w-4 h-4" />
                     Classes Together
                   </h5>
                   <div className="flex flex-wrap gap-2">
                     {getCommonClasses(selectedUser.userId).map((cls, index) => (
-                      <Badge key={index} variant="outline" className="text-xs bg-green-50 text-green-700 dark:bg-green-950/30 dark:text-green-400">
+                      <Badge key={index} variant="outline" className="text-xs bg-muted text-foreground">
                         {cls}
                       </Badge>
                     ))}
@@ -372,13 +366,13 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
               {/* Common Interests */}
               {getCommonInterests(selectedUser.userId).length > 0 && (
                 <div>
-                  <h5 className="font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+                  <h5 className="font-medium text-foreground mb-2 flex items-center gap-2">
                     <Star className="w-4 h-4" />
                     Common Interests
                   </h5>
                   <div className="flex flex-wrap gap-2">
                     {getCommonInterests(selectedUser.userId).map((interest, index) => (
-                      <Badge key={index} variant="outline" className="text-xs bg-purple-50 text-purple-700 dark:bg-purple-950/30 dark:text-purple-400">
+                      <Badge key={index} variant="outline" className="text-xs bg-primary/10 text-primary">
                         {interest}
                       </Badge>
                     ))}
@@ -388,14 +382,14 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
 
               <div className="flex gap-2 pt-4">
                 <Button 
-                  className="flex-1 bg-blue-500 hover:bg-blue-600 text-white"
+                  className="flex-1"
                   onClick={() => {
                     onSendRequest(selectedUser.userId);
                     setSelectedUser(null);
                   }}
                 >
-                  <UserPlus className="w-4 h-4 mr-2" />
-                  Send Friend Request
+                  <UserPlus />
+                  Send friend request
                 </Button>
                 <Button 
                   variant="outline" 
@@ -405,13 +399,13 @@ export function FriendDiscovery({ onSendRequest, onViewProfile }: FriendDiscover
                     setSelectedUser(null);
                   }}
                 >
-                  View Full Profile
+                  View full profile
                 </Button>
               </div>
             </div>
-          </Card>
-        </div>
-      )}
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 } 

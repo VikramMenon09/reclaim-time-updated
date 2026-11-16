@@ -23,8 +23,8 @@ interface FriendCardProps {
 const statusColors = {
   online: 'bg-green-500',
   busy: 'bg-yellow-500',
-  free: 'bg-blue-500',
-  studying: 'bg-purple-500',
+  free: 'bg-primary',
+  studying: 'bg-primary',
   offline: 'bg-gray-400',
 };
 
@@ -69,27 +69,27 @@ export function FriendCard({
 
   if (variant === 'compact') {
     return (
-      <Card className="p-3 hover:shadow-md transition-all duration-200 cursor-pointer" onClick={() => onViewProfile?.(friend)}>
+      <Card className="p-3 card-hover cursor-pointer" onClick={() => onViewProfile?.(friend)}>
         <div className="flex items-center gap-3">
           <div className="relative">
             <Avatar className="w-10 h-10">
               <AvatarImage src={friend.profilePicUrl} />
-              <AvatarFallback className="bg-blue-100 text-blue-700 font-semibold text-sm">
+              <AvatarFallback className="bg-primary/10 text-primary font-semibold text-sm">
                 {getInitials(friend.displayName)}
               </AvatarFallback>
             </Avatar>
             <div className={cn(
-              "absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white dark:border-slate-800",
+              "absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white ",
               statusColor
             )}>
               {statusIcon}
             </div>
           </div>
           <div className="flex-1 min-w-0">
-            <h4 className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+            <h4 className="font-semibold text-foreground truncate">
               {friend.displayName}
             </h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+            <p className="text-xs text-muted-foreground truncate">
               {getStatusText(status)}
             </p>
           </div>
@@ -105,7 +105,7 @@ export function FriendCard({
 
   if (variant === 'detailed') {
     return (
-      <Card className="p-4 hover:shadow-lg transition-all duration-200">
+      <Card className="p-4 card-hover">
         <div className="space-y-4">
           {/* Header */}
           <div className="flex items-start justify-between">
@@ -113,22 +113,22 @@ export function FriendCard({
               <div className="relative">
                 <Avatar className="w-16 h-16">
                   <AvatarImage src={friend.profilePicUrl} />
-                  <AvatarFallback className="bg-blue-100 text-blue-700 font-semibold text-lg">
+                  <AvatarFallback className="bg-primary/10 text-primary font-semibold text-lg">
                     {getInitials(friend.displayName)}
                   </AvatarFallback>
                 </Avatar>
                 <div className={cn(
-                  "absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-3 border-white dark:border-slate-800 flex items-center justify-center",
+                  "absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-3 border-white flex items-center justify-center",
                   statusColor
                 )}>
                   {statusIcon}
                 </div>
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                <h3 className="text-lg font-semibold text-foreground">
                   {friend.displayName}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-muted-foreground">
                   @{friend.username}
                 </p>
                 <div className="flex items-center gap-2 mt-1">
@@ -136,8 +136,8 @@ export function FriendCard({
                     "text-xs",
                     status === 'online' && "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
                     status === 'busy' && "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400",
-                    status === 'free' && "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
-                    status === 'studying' && "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400"
+                    status === 'free' && "bg-primary/10 text-primary dark:bg-blue-900/30 dark:text-primary",
+                    status === 'studying' && "bg-primary/10 text-primary "
                   )}>
                     {getStatusText(status)}
                   </Badge>
@@ -153,7 +153,7 @@ export function FriendCard({
 
           {/* Bio */}
           {friend.bio && (
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm text-muted-foreground">
               {friend.bio}
             </p>
           )}
@@ -161,7 +161,7 @@ export function FriendCard({
           {/* Mutual Interests */}
           {mutualInterests.length > 0 && (
             <div>
-              <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Mutual Interests</h4>
+              <h4 className="text-sm font-medium text-foreground mb-2">Mutual Interests</h4>
               <div className="flex flex-wrap gap-2">
                 {mutualInterests.map((interest, index) => (
                   <Badge key={index} variant="outline" className="text-xs">
@@ -174,7 +174,7 @@ export function FriendCard({
 
           {/* Mutual Free Time */}
           {mutualFreeTime && (
-            <div className="p-3 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
+            <div className="p-3 bg-green-50 dark:bg-green-950/20 rounded-md border border-green-200 dark:border-green-800">
               <div className="flex items-center gap-2 mb-1">
                 <Clock className="w-4 h-4 text-green-600" />
                 <span className="text-sm font-medium text-green-700 dark:text-green-300">Mutual Free Time</span>
@@ -188,7 +188,7 @@ export function FriendCard({
             <div className="flex gap-2 pt-2">
               <Button 
                 size="sm" 
-                className="flex-1 bg-blue-500 hover:bg-blue-600 text-white"
+                className="flex-1"
                 onClick={() => onMessage?.(friend)}
               >
                 <MessageCircle className="w-4 h-4 mr-2" />
@@ -226,35 +226,35 @@ export function FriendCard({
 
   // Default variant
   return (
-    <Card className="p-4 hover:shadow-md transition-all duration-200 cursor-pointer" onClick={() => onViewProfile?.(friend)}>
+    <Card className="p-4 card-hover cursor-pointer" onClick={() => onViewProfile?.(friend)}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="relative">
             <Avatar className="w-12 h-12">
               <AvatarImage src={friend.profilePicUrl} />
-              <AvatarFallback className="bg-blue-100 text-blue-700 font-semibold">
+              <AvatarFallback className="bg-primary/10 text-primary font-semibold">
                 {getInitials(friend.displayName)}
               </AvatarFallback>
             </Avatar>
             <div className={cn(
-              "absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white dark:border-slate-800 flex items-center justify-center",
+              "absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white flex items-center justify-center",
               statusColor
             )}>
               {statusIcon}
             </div>
           </div>
           <div className="flex-1 min-w-0">
-            <h4 className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+            <h4 className="font-semibold text-foreground truncate">
               {friend.displayName}
             </h4>
             {friend.bio && (
-              <p className="text-sm text-slate-600 dark:text-slate-400 truncate">
+              <p className="text-sm text-muted-foreground truncate">
                 {friend.bio}
               </p>
             )}
             <div className="flex items-center gap-2 mt-1">
               <span className={cn("w-2 h-2 rounded-full", statusColor)}></span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 capitalize">
+              <span className="text-xs text-muted-foreground capitalize">
                 {getStatusText(status)}
               </span>
             </div>

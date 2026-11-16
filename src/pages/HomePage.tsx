@@ -1,11 +1,9 @@
 import { WellnessCard } from '@/components/WellnessCard';
 import { EventCard } from '@/components/EventCard';
 import { TaskCard } from '@/components/TaskCard';
-import { Sparkles, Calendar, CheckSquare, Settings } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
-import { SettingsTab } from '@/components/SettingsTab';
-import { useState } from 'react';
+import { Calendar, CheckSquare, Clock } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface User {
   id: string;
@@ -36,13 +34,21 @@ interface HomePageProps {
   events: Event[];
 }
 
-export function HomePage({ user, events, onSettingsClick }: HomePageProps & { onSettingsClick?: () => void }) {
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
-  const [username, setUsername] = useState(user.name || '');
-  const handleUpdateUser = (updates: { username: string }) => setUsername(updates.username);
-  const handleLogout = () => alert('Logged out!');
+function StatTile({ icon: Icon, label, value, className }: { icon: LucideIcon; label: string; value: string; className?: string }) {
+  return (
+    <div className={cn("bg-card border border-border shadow-sm p-4 rounded-xl", className)}>
+      <div className="flex items-center gap-3">
+        <Icon className="w-5 h-5 text-primary" />
+        <div>
+          <p className="text-sm text-muted-foreground">{label}</p>
+          <p className="text-xl font-semibold text-foreground">{value}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
+export function HomePage({ user, events }: HomePageProps) {
   const firstName = user.name.split(' ')[0];
   const currentHour = new Date().getHours();
   const greeting = (() => {
@@ -61,7 +67,8 @@ export function HomePage({ user, events, onSettingsClick }: HomePageProps & { on
   const todayStr = new Date().toISOString().slice(0, 10);
   const todaysEvents = events.filter(e => e.type !== 'task' && e.date === todayStr);
 
-  const streak = 1; // TODO: implement real streak logic
+  // No streak tracking yet, so the streak line is not shown
+  const streak = undefined;
 
   // --- New Dashboard Metrics Logic ---
   // Time blocks
@@ -104,39 +111,16 @@ export function HomePage({ user, events, onSettingsClick }: HomePageProps & { on
   const studyEvents = weekTasks.filter(t => t.title.toLowerCase().includes('study') || t.type === 'school');
   const studyMinutes = studyEvents.reduce((sum, e) => sum + (e.duration || 0), 0);
   const studyHours = (studyMinutes / 60).toFixed(1);
-  // Auto-Plan handler (placeholder)
-  const handleAutoPlan = () => {
-    alert('Auto-Plan logic coming soon!');
-  };
 
   return (
     <div className="space-y-6">
-      {/* Settings Dialog */}
-      <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
-        <DialogContent className="max-w-lg w-full bg-white/90 dark:bg-[#232326]/90 rounded-2xl shadow-2xl p-0 border-0 backdrop-blur-xl pt-10">
-          <SettingsTab
-            user={{ email: user.email, username }}
-            onUpdateUser={handleUpdateUser}
-            onLogout={handleLogout}
-            darkMode={darkMode}
-            onToggleDarkMode={() => setDarkMode((d) => !d)}
-          />
-        </DialogContent>
-      </Dialog>
-      {/* Header with Settings Button */}
-      <div className="relative text-center space-y-2">
-        <button
-          className="absolute right-0 top-0 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-          aria-label="Settings"
-          onClick={() => setSettingsOpen(true)}
-        >
-          <Settings className="w-6 h-6 text-slate-500 dark:text-slate-300" />
-        </button>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-          {greeting}, {firstName} 👋
+      {/* Header */}
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold text-foreground">
+          {greeting}, {firstName}
         </h1>
-        <p className="text-slate-600 dark:text-slate-400">
-          Ready to fora your day?
+        <p className="text-muted-foreground">
+          {todaysTasks.length === 0 ? 'No tasks pending.' : `${todaysTasks.length} ${todaysTasks.length === 1 ? 'task' : 'tasks'} pending.`}
         </p>
       </div>
 
@@ -145,89 +129,43 @@ export function HomePage({ user, events, onSettingsClick }: HomePageProps & { on
 
       {/* Quick Stats */}
       <div className="grid grid-cols-2 gap-4">
-        <div className="bg-blue-50 dark:bg-blue-950/20 p-4 rounded-xl border-l-4 border-l-blue-500">
-          <div className="flex items-center space-x-2">
-            <CheckSquare className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-            <div>
-              <p className="text-sm text-slate-600 dark:text-slate-400">Tasks Today</p>
-              <p className="text-xl font-bold text-slate-900 dark:text-slate-100">
-                {todaysTasks.length}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-green-50 dark:bg-green-950/20 p-4 rounded-xl border-l-4 border-l-green-500">
-          <div className="flex items-center space-x-2">
-            <Calendar className="w-5 h-5 text-green-600 dark:text-green-400" />
-            <div>
-              <p className="text-sm text-slate-600 dark:text-slate-400">Completed</p>
-              <p className="text-xl font-bold text-slate-900 dark:text-slate-100">
-                {completedTasks}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* New: Free Time Left */}
-        <div className="bg-yellow-50 dark:bg-yellow-950/20 p-4 rounded-xl border-l-4 border-l-yellow-500 col-span-2">
-          <div className="flex items-center space-x-2">
-            <span className="text-yellow-600 dark:text-yellow-400 font-bold">⏰</span>
-            <div>
-              <p className="text-sm text-slate-600 dark:text-slate-400">Free Time Left Today</p>
-              <p className="text-xl font-bold text-slate-900 dark:text-slate-100">
-                {Math.floor(freeTimeLeft / 60)}h {freeTimeLeft % 60}m
-              </p>
-            </div>
-          </div>
-        </div>
+        <StatTile icon={CheckSquare} label="Tasks pending" value={String(todaysTasks.length)} />
+        <StatTile icon={Calendar} label="Completed" value={String(completedTasks)} />
+        <StatTile
+          icon={Clock}
+          label="Free time left today"
+          value={`${Math.floor(freeTimeLeft / 60)}h ${freeTimeLeft % 60}m`}
+          className="col-span-2"
+        />
       </div>
 
-      {/* New: Available Time by Block */}
-      <div className="grid grid-cols-3 gap-2 mt-2">
+      {/* Available time by block */}
+      <div className="grid grid-cols-3 gap-2">
         {availableTime.map(b => (
-          <div key={b.block} className="bg-slate-100 dark:bg-slate-800 p-2 rounded-lg text-center">
-            <div className="font-semibold">{b.block}</div>
-            <div className="text-blue-700 dark:text-blue-300">{Math.floor(b.free / 60)}h {b.free % 60}m</div>
+          <div key={b.block} className="bg-card border border-border shadow-sm p-3 rounded-md text-center">
+            <div className="text-xs text-muted-foreground">{b.block}</div>
+            <div className="text-sm font-medium text-foreground">{Math.floor(b.free / 60)}h {b.free % 60}m</div>
           </div>
         ))}
       </div>
 
-      {/* New: Week Progress & Study Hours */}
-      <div className="flex flex-col md:flex-row gap-4 mt-2">
-        <div className="flex-1 bg-purple-50 dark:bg-purple-950/20 p-4 rounded-xl border-l-4 border-l-purple-500">
-          <div className="font-semibold text-purple-700 dark:text-purple-300">Week Progress</div>
-          <div className="text-2xl font-bold">{weekProgress}%</div>
-          <div className="text-sm text-slate-500">{weekCompleted} of {weekTasks.length} tasks done</div>
+      {/* Week progress and study hours */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="bg-card border border-border shadow-sm p-4 rounded-xl">
+          <div className="text-sm text-muted-foreground">Week progress</div>
+          <div className="text-xl font-semibold text-foreground">{weekProgress}%</div>
+          <div className="text-xs text-muted-foreground">{weekCompleted} of {weekTasks.length} tasks done</div>
         </div>
-        <div className="flex-1 bg-pink-50 dark:bg-pink-950/20 p-4 rounded-xl border-l-4 border-l-pink-500">
-          <div className="font-semibold text-pink-700 dark:text-pink-300">Study Hours</div>
-          <div className="text-2xl font-bold">{studyHours}h</div>
-          <div className="text-sm text-slate-500">Logged this week</div>
-        </div>
-      </div>
-
-      {/* New: Auto-Plan Button */}
-      <div className="flex justify-center mt-4">
-        <Button onClick={handleAutoPlan} className="w-full max-w-xs">Auto-Plan</Button>
-      </div>
-
-      {/* AI Suggestion */}
-      <div className="wellness-gradient p-4 rounded-xl text-white">
-        <div className="flex items-start space-x-3">
-          <Sparkles className="w-5 h-5 mt-0.5" />
-          <div>
-            <h4 className="font-semibold mb-1">Smart Suggestion</h4>
-            <p className="text-white/90 text-sm">
-              You have {todaysTasks.length} tasks pending. Consider tackling the high-priority ones during your peak energy hours this afternoon.
-            </p>
-          </div>
+        <div className="bg-card border border-border shadow-sm p-4 rounded-xl">
+          <div className="text-sm text-muted-foreground">Study hours</div>
+          <div className="text-xl font-semibold text-foreground">{studyHours}h</div>
+          <div className="text-xs text-muted-foreground">Scheduled this week</div>
         </div>
       </div>
 
       {/* Today's Events */}
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+        <h3 className="text-lg font-semibold text-foreground">
           Today's Schedule
         </h3>
         
@@ -243,14 +181,14 @@ export function HomePage({ user, events, onSettingsClick }: HomePageProps & { on
             />
           ))
         ) : (
-          <p className="text-slate-500 dark:text-slate-400">No events today</p>
+          <p className="text-muted-foreground">No events today</p>
         )}
       </div>
 
       {/* Upcoming Tasks */}
       {todaysTasks.length > 0 && (
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          <h3 className="text-lg font-semibold text-foreground">
             Tasks Due Soon
           </h3>
           
