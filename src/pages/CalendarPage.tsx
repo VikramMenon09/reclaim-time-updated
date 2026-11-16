@@ -208,7 +208,7 @@ export function CalendarPage({ events = [], onAddEvent, showCollaborativeSection
       {topTab === 'personal' ? (
         <>
           {/* View and sort controls */}
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex gap-1" role="tablist" aria-label="Calendar view">
               {VIEW_MODES.map((mode) => (
                 <button

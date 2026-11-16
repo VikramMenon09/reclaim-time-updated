@@ -117,7 +117,7 @@ export function HomePage({ user, events }: HomePageProps) {
       {/* Header */}
       <div className="space-y-1">
         <h1 className="text-2xl font-semibold text-foreground">
-          {greeting}, {firstName}
+          {greeting}{firstName ? `, ${firstName}` : ''}
         </h1>
         <p className="text-muted-foreground">
           {todaysTasks.length === 0 ? 'No tasks pending.' : `${todaysTasks.length} ${todaysTasks.length === 1 ? 'task' : 'tasks'} pending.`}
