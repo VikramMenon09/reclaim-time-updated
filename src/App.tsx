@@ -34,68 +34,89 @@ interface Event {
   collaborativeId?: string; // for collaborative events
 }
 
+const sampleEvents: Event[] = [
+  {
+    id: 1,
+    title: 'Math Homework - Chapter 12',
+    date: '2025-06-18',
+    duration: 90,
+    priority: 5,
+    energyLevel: 'high',
+    completed: false,
+    type: 'task',
+  },
+  {
+    id: 2,
+    title: 'Read History Chapter',
+    date: '2025-06-19',
+    duration: 45,
+    priority: 3,
+    energyLevel: 'medium',
+    completed: false,
+    type: 'task',
+  },
+  {
+    id: 3,
+    title: 'Science Lab Report',
+    date: '2025-06-21',
+    duration: 120,
+    priority: 4,
+    energyLevel: 'high',
+    completed: true,
+    type: 'task',
+  },
+  {
+    id: 100,
+    title: 'Math Class',
+    date: '2025-06-17',
+    time: '09:00',
+    type: 'school',
+    location: 'Room 201',
+  },
+  {
+    id: 101,
+    title: 'Study Group',
+    date: '2025-06-17',
+    time: '15:00',
+    type: 'social',
+    attendees: 4,
+  },
+];
+
+function storageKey(email: string) {
+  return `fora_events:${email.trim().toLowerCase()}`;
+}
+
+function loadEvents(email: string): Event[] {
+  const raw = localStorage.getItem(storageKey(email));
+  if (raw === null) return sampleEvents;
+  try {
+    const saved = JSON.parse(raw);
+    return Array.isArray(saved) ? saved : sampleEvents;
+  } catch {
+    return sampleEvents;
+  }
+}
+
 function App() {
   const [user, setUser] = useState<User | null>(null);
   const [activeTab, setActiveTab] = useState('home');
   const [darkMode, setDarkMode] = useState(false);
-  const [events, setEvents] = useState<Event[]>([
-    {
-      id: 1,
-      title: 'Math Homework - Chapter 12',
-      date: '2025-06-18',
-      duration: 90,
-      priority: 5,
-      energyLevel: 'high',
-      completed: false,
-      type: 'task',
-    },
-    {
-      id: 2,
-      title: 'Read History Chapter',
-      date: '2025-06-19',
-      duration: 45,
-      priority: 3,
-      energyLevel: 'medium',
-      completed: false,
-      type: 'task',
-    },
-    {
-      id: 3,
-      title: 'Science Lab Report',
-      date: '2025-06-21',
-      duration: 120,
-      priority: 4,
-      energyLevel: 'high',
-      completed: true,
-      type: 'task',
-    },
-    {
-      id: 100,
-      title: 'Math Class',
-      date: '2025-06-17',
-      time: '09:00',
-      type: 'school',
-      location: 'Room 201',
-    },
-    {
-      id: 101,
-      title: 'Study Group',
-      date: '2025-06-17',
-      time: '15:00',
-      type: 'social',
-      attendees: 4,
-    },
-  ]);
+  const [events, setEvents] = useState<Event[]>(sampleEvents);
   const [addEventModalOpen, setAddEventModalOpen] = useState(false);
 
   // Check for stored user and events on app load
   useEffect(() => {
     const storedUser = localStorage.getItem('fora_user');
     const storedDarkMode = localStorage.getItem('fora_dark_mode');
-    const storedEvents = localStorage.getItem('fora_events');
-    if (storedUser) setUser(JSON.parse(storedUser));
+    if (storedUser) {
+      const profile: User = JSON.parse(storedUser);
+      if (profile.email) {
+        setUser(profile);
+        setEvents(loadEvents(profile.email));
+      }
+    }
     if (storedDarkMode) setDarkMode(JSON.parse(storedDarkMode));
-    if (storedEvents) setEvents(JSON.parse(storedEvents));
   }, []);
 
   useEffect(() => {
@@ -107,17 +128,31 @@ function App() {
   }, [darkMode]);
 
   const handleLogin = (userData: User) => {
+    setEvents(loadEvents(userData.email));
     setUser(userData);
     localStorage.setItem('fora_user', JSON.stringify(userData));
   };
 
   const handleLogout = () => {
     setUser(null);
+    setEvents(sampleEvents);
+    setAddEventModalOpen(false);
     localStorage.removeItem('fora_user');
     setActiveTab('home');
   };
 
   const handleUpdateUser = (updatedUser: User) => {
+    if (!user || !updatedUser.email.trim()) return;
+    const previousKey = storageKey(user.email);
+    const nextKey = storageKey(updatedUser.email);
+    if (previousKey !== nextKey) {
+      if (localStorage.getItem(nextKey) !== null) {
+        window.alert('This email already has a local profile. Choose another email.');
+        return;
+      }
+      localStorage.setItem(nextKey, JSON.stringify(events));
+      localStorage.removeItem(previousKey);
+    }
     setUser(updatedUser);
     localStorage.setItem('fora_user', JSON.stringify(updatedUser));
   };
@@ -136,7 +171,7 @@ function App() {
     };
     const updatedEvents = [...events, newEvent];
     setEvents(updatedEvents);
-    localStorage.setItem('fora_events', JSON.stringify(updatedEvents));
+    if (user) localStorage.setItem(storageKey(user.email), JSON.stringify(updatedEvents));
   };
 
   const handleToggleTask = (eventId: number) => {
@@ -144,7 +179,7 @@ function App() {
       event.id === eventId ? { ...event, completed: !event.completed } : event
     );
     setEvents(updatedEvents);
-    localStorage.setItem('fora_events', JSON.stringify(updatedEvents));
+    if (user) localStorage.setItem(storageKey(user.email), JSON.stringify(updatedEvents));
   };
 
   // Show login page if user is not authenticated
